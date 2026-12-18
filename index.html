@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap"><title>نظام إدارة الشكاوى والمقترحات – كلية التربية النوعية</title>
+<style>
+:root{--p:#7c5cd6;--pd:#5f43b5;--pl:#f1ecfc;--s:#2fa8e6;--sl:#e6f5fd;--t:#2b2748;--m:#6e6a8a;--b:#e3dcf5;--bg:#f8f6fd;--ok:#2e9e6b;--bad:#d64f6a;--warn:#e0902b}
+*{box-sizing:border-box}body{margin:0;font-family:Cairo,Tajawal,Tahoma,sans-serif;background:var(--bg);color:var(--t);line-height:1.7}
+button,input,select,textarea{font:inherit;color:inherit}a{color:var(--p)}
+.btn{background:var(--p);color:#fff;border:0;border-radius:10px;padding:8px 18px;cursor:pointer;font-weight:600}.btn:hover{background:var(--pd)}
+.btn.alt{background:var(--s)}.btn.ok{background:var(--ok)}.btn.ghost{background:#fff;color:var(--p);border:1px solid var(--p)}.btn.sm{padding:3px 10px;font-size:.85rem}.btn.bad{background:var(--bad)}
+:focus-visible{outline:3px solid var(--s);outline-offset:2px}
+input,select,textarea{width:100%;padding:9px 12px;border:1px solid var(--b);border-radius:10px;background:#fff;margin:4px 0 10px}
+label{font-weight:600;font-size:.92rem}
+.pub{display:flex;justify-content:space-between;align-items:center;padding:12px 5%;background:#fff;border-bottom:1px solid var(--b);position:sticky;top:0;z-index:5;flex-wrap:wrap;gap:8px}
+.brand{font-weight:700;color:var(--pd);font-size:1.05rem;cursor:pointer}.brand small{display:block;color:var(--m);font-weight:400;font-size:.75rem}
+.pub nav{display:flex;gap:8px;flex-wrap:wrap}
+.hero{padding:60px 5%;background:linear-gradient(135deg,var(--pl),var(--sl));display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:2.1rem;margin:0 0 10px;color:var(--pd);line-height:1.4}.hero p{color:var(--m);max-width:540px}
+.track{background:#fff;border-radius:16px;padding:22px;border:1px solid var(--b)}
+.sec{padding:40px 5%}.sec h2{color:var(--pd)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--b);border-radius:14px;padding:18px}
+.card .ic{font-size:1.8rem}.stat b{display:block;font-size:1.9rem;color:var(--p)}.stat.s b{color:var(--s)}.stat.w b{color:var(--bad)}.stat.o b{color:var(--ok)}
+.auth{max-width:440px;margin:40px auto;background:#fff;padding:26px;border-radius:16px;border:1px solid var(--b)}
+.demo{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{background:var(--pl);border:1px solid var(--b);border-radius:20px;padding:2px 12px;cursor:pointer;font-size:.82rem}.chip:hover{background:var(--sl)}
+.note{background:var(--sl);border-right:4px solid var(--s);padding:8px 12px;border-radius:8px;font-size:.85rem;margin:10px 0}
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.side{background:#fff;border-left:1px solid var(--b);padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.side .brand{padding:0 8px 14px;border-bottom:1px solid var(--b);margin-bottom:12px}
+.side a{display:block;padding:10px 12px;border-radius:10px;color:var(--t);text-decoration:none;cursor:pointer;margin-bottom:3px}
+.side a.on,.side a:hover{background:var(--pl);color:var(--pd);font-weight:600}
+.main{padding:0 24px 40px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:10px}
+.top h2{margin:0;color:var(--pd);font-size:1.3rem}.burger{display:none}
+.bell{position:relative;cursor:pointer;background:#fff;border:1px solid var(--b);border-radius:10px;padding:4px 10px}.bell i{position:absolute;top:-6px;left:-6px;background:var(--bad);color:#fff;border-radius:10px;font-size:.7rem;padding:0 6px;font-style:normal}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--b);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th{background:var(--pl);color:var(--pd);text-align:right;padding:10px}td{padding:10px;border-top:1px solid var(--b)}tr.k{cursor:pointer}tr.k:hover td{background:var(--bg)}
+.b{display:inline-block;border-radius:20px;padding:0 12px;font-size:.8rem;font-weight:600;background:var(--pl);color:var(--pd)}
+.b.s1{background:var(--sl);color:#1d7fb3}.b.s2{background:#fdf1de;color:#a96a12}.b.s3{background:#ece6fb;color:var(--pd)}.b.s4{background:#e0f5ea;color:var(--ok)}.b.late{background:#fde6ea;color:var(--bad)}
+.fl{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:12px 0 4px}
+.bar{display:grid;grid-template-columns:130px 1fr 36px;gap:8px;align-items:center;margin:6px 0;font-size:.88rem}.bar div{background:var(--pl);border-radius:8px;height:14px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--s));border-radius:8px}
+.ov{position:fixed;inset:0;background:rgba(43,39,72,.45);display:flex;justify-content:center;align-items:flex-start;padding:30px 12px;overflow:auto;z-index:20}
+.md{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:720px}.mh{display:flex;justify-content:space-between;align-items:center;gap:8px}.mh h3{margin:0;color:var(--pd)}.mh button{border:0;background:var(--pl);border-radius:8px;width:32px;height:32px;cursor:pointer}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:.85rem;color:var(--m);margin:10px 0}.desc{background:var(--bg);padding:10px 14px;border-radius:10px}
+.tl{border-right:3px solid var(--b);padding-right:14px}.tl div{margin-bottom:10px;position:relative}.tl div:before{content:"";position:absolute;right:-21px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--s)}.tl small{color:var(--m)}
+.row{display:flex;gap:8px;flex-wrap:wrap}#toast{position:fixed;bottom:20px;left:20px;background:var(--pd);color:#fff;padding:10px 18px;border-radius:10px;display:none;z-index:50}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.team li{padding:6px 0}.empty{padding:24px;text-align:center;color:var(--m)}
+@media(max-width:860px){.hero,.two{grid-template-columns:1fr}.fl{grid-template-columns:1fr 1fr}.shell{grid-template-columns:1fr}.side{position:fixed;right:0;top:0;width:250px;z-index:15;transform:translateX(100%);transition:transform .2s}.side.open{transform:none}.burger{display:inline-block}.main{padding:0 12px 30px}.bar{grid-template-columns:90px 1fr 30px}}
+@media print{.side,.top .bell,.noprint,.burger{display:none!important}.shell{display:block}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div id="app"></div><div id="modal"></div><div id="toast"></div>
+<script>
+const KEY='cms_db_v1',ST=['جديد','قيد المراجعة','محوّل','تم الحل'],DAY=864e5;
+const ROLES={student:'طالب',faculty:'عضو هيئة تدريس',staff:'موظف مختص',head:'رئيس قسم / مدير إدارة',dean:'عميد / وكيل الكلية',admin:'مدير النظام'};
+const TEAM=['تقي عامر علي محمد','حبيبة محمد الحسيني أمين','بسملة وليد علي إبراهيم','حبيبة ياسر عبدالله','أمل محمد عيد','تغريد سليمان عبدالمنعم','تغريد أحمد رمضان'];
+let db,me=null,view='home',F={q:'',st:'',cat:'',type:''};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>new Date(t).toLocaleDateString('ar-EG',{year:'numeric',month:'short',day:'numeric'});
+const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
+const by=(a,i)=>a.find(x=>x.id==i)||{name:'—',days:7};
+function seed(){const N=Date.now(),d=n=>N-n*DAY,L=(r,n,k,t,w)=>({t:d(n),by:w,kind:k,txt:t});
+const dp=[['شؤون الطلاب','إدارة'],['الشؤون الأكاديمية','إدارة'],['المكتبة','إدارة'],['الخدمات والمرافق','إدارة'],['تكنولوجيا المعلومات','إدارة'],['قسم تكنولوجيا التعليم','قسم']].map((x,i)=>({id:i+1,name:x[0],type:x[1]}));
+const ct=[['مشكلة أكاديمية',5],['خدمات ومرافق',3],['مشكلة تقنية',2],['شؤون مالية وإدارية',7],['مقترح تطويري',10]].map((x,i)=>({id:i+1,name:x[0],days:x[1]}));
+const us=[['منى أحمد','student1','student',0,'mona@example.edu'],['كريم علي','student2','student',0,'karim@example.edu'],['د. هالة سمير','faculty1','faculty',2,'hala@example.edu'],['سارة محمود','staff1','staff',1,'staff1@example.edu'],['أحمد حسن','staff2','staff',5,'staff2@example.edu'],['أ. محمد فتحي','head1','head',1,'head1@example.edu'],['د. نادية صلاح','head2','head',2,'head2@example.edu'],['عميد الكلية (تجريبي)','dean1','dean',0,'dean@example.edu'],['مدير النظام','admin','admin',0,'admin@example.edu']].map((x,i)=>({id:i+1,name:x[0],user:x[1],pass:'1234',role:x[2],dept:x[3],contact:x[4]}));
+const R=[[1,'شكوى',2,4,'تعطل التكييف في قاعة 12','التكييف في القاعة لا يعمل منذ أسبوعين والحرارة تعيق المحاضرات.',6,'قيد المراجعة'],
+[2,'شكوى',3,5,'عدم عمل البوابة الإلكترونية','لا أستطيع تسجيل الدخول لعرض جدول الامتحانات.',1,'جديد'],
+[1,'مقترح',5,3,'تمديد ساعات عمل المكتبة','أقترح فتح المكتبة حتى السابعة مساءً في فترة الامتحانات.',12,'تم الحل'],
+[3,'شكوى',1,2,'خطأ في رصد الدرجات','درجة الأعمال الفصلية لا تطابق ما سُلّم في الورقة.',9,'محوّل'],
+[2,'شكوى',4,1,'تأخر صرف الدعم الطلابي','لم يصلني الدعم المقرر منذ بداية الفصل.',15,'جديد'],
+[1,'شكوى',3,5,'ضعف الإنترنت في المعمل','الشبكة بطيئة جدًا أثناء التدريب العملي.',4,'قيد المراجعة'],
+[3,'مقترح',5,6,'إضافة مقرر الذكاء الاصطناعي في التعليم','مقرر اختياري يخدم سوق العمل.',20,'قيد المراجعة'],
+[2,'شكوى',2,4,'نقص المقاعد بالمدرج','عدد المقاعد لا يكفي للطلاب.',8,'تم الحل'],
+[1,'شكوى',1,2,'تعارض جدول المحاضرات','محاضرتان في نفس الوقت يوم الثلاثاء.',3,'جديد'],
+[2,'شكوى',3,5,'مشكلة في رفع التكليفات','المنصة ترفض الملفات الكبيرة.',11,'تم الحل']];
+const rq=R.map((x,i)=>{const o={id:i+1,no:'REQ-2026-'+String(i+1).padStart(4,'0'),uid:x[0],type:x[1],cat:x[2],dept:x[3],title:x[4],desc:x[5],date:d(x[6]),status:x[7],files:[],unseen:false,log:[L(0,x[6],'استلام','تم استلام الطلب وتسجيله برقم متابعة.','النظام')]};
+if(x[7]!='جديد')o.log.push(L(0,x[6]-1,'إجراء','تمت مراجعة الطلب والبدء في الإجراءات.','سارة محمود'));
+if(x[7]=='محوّل')o.log.push(L(0,x[6]-2,'تحويل','تم تحويل الطلب إلى '+dp[o.dept-1].name,'سارة محمود'));
+if(x[7]=='تم الحل')o.log.push(L(0,Math.max(x[6]-3,0),'اعتماد','تم تنفيذ الحل واعتماده من رئيس القسم.','أ. محمد فتحي'));return o});
+return{seq:rq.length,depts:dp,cats:ct,users:us,reqs:rq}}
+function load(){try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!db||!db.reqs){db=seed();save()}}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.x);toast.x=setTimeout(()=>t.style.display='none',2600)}
+const modal=h=>$('#modal').innerHTML=`<div class="ov" onclick="if(event.target===this)closeM()"><div class="md">${h}</div></div>`,closeM=()=>$('#modal').innerHTML='';
+const isSub=()=>me&&['student','faculty'].includes(me.role),canAct=()=>me&&['staff','head','admin'].includes(me.role);
+const late=r=>r.status!='تم الحل'&&Date.now()-r.date>by(db.cats,r.cat).days*DAY;
+const badge=s=>`<span class="b s${ST.indexOf(s)+1}">${s}</span>`;
+function vis(){return db.reqs.filter(r=>isSub()?r.uid==me.id:['staff','head'].includes(me.role)?r.dept==me.dept:true).sort((a,b)=>b.date-a.date)}
+function nav(v){view=v;closeM();render();scrollTo(0,0)}
+function render(){const a=$('#app');if(!me){a.innerHTML=pub();return}a.innerHTML=shell()}
+/* ---------- public ---------- */
+function pubnav(){return `<div class="pub"><div class="brand" onclick="nav('home')">نظام إدارة الشكاوى والمقترحات<small>كلية التربية النوعية – جامعة عين شمس</small></div><nav><button class="btn ghost sm" onclick="nav('home')">الرئيسية</button><button class="btn ghost sm" onclick="nav('about')">عن المشروع</button><button class="btn sm" onclick="nav('login')">تسجيل الدخول</button><button class="btn alt sm" onclick="nav('reg')">إنشاء حساب</button></nav></div>`}
+function pub(){let h=pubnav();
+if(view=='home')h+=`<section class="hero"><div><h1>صوتك يصل، وطلبك يُتابَع حتى الحل</h1><p>منصة موحدة لتقديم الشكاوى والمقترحات داخل الكلية، وتوجيهها للجهة المختصة، ومتابعة حالة كل طلب خطوة بخطوة، مع تقارير ولوحات متابعة للإدارة.</p><div class="row"><button class="btn" onclick="nav('login')">تسجيل الدخول</button><button class="btn alt" onclick="nav('reg')">إنشاء حساب جديد</button></div></div>
+<div class="track"><h3 style="margin-top:0">تتبّع طلبك برقم المتابعة</h3><input id="tn" placeholder="مثال: REQ-2026-0001"><button class="btn" onclick="track()">عرض الحالة</button></div></section>
+<section class="sec"><h2>الخدمات المتاحة</h2><div class="grid">${[['📝','تقديم شكوى','حدد النوع والجهة وأرفق مستنداتك.'],['💡','تقديم مقترح','شارك أفكارك لتطوير الخدمات.'],['🔎','متابعة الطلب','رقم متابعة فريد وسجل كامل للردود.'],['🔀','توجيه وتحويل','توجيه الطلب للجهة المختصة وطلب التوضيحات.'],['⏰','تنبيهات التأخر','متابعة المدد الزمنية لكل تصنيف.'],['📊','تقارير ومؤشرات','أكثر المشكلات تكرارًا ونسب الحل.']].map(x=>`<div class="card"><div class="ic">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('')}</div></section>`;
+if(view=='login')h+=`<div class="auth"><h2 style="margin-top:0">تسجيل الدخول</h2><label>اسم المستخدم</label><input id="lu" autocomplete="username"><label>كلمة المرور</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')login()"><button class="btn" onclick="login()">دخول</button>
+<div class="note">نسخة تجريبية: تسجيل الدخول والصلاحيات هنا للعرض فقط وليست نظام مصادقة آمنًا للإنتاج. كلمة المرور لجميع الحسابات 1234.</div><b style="font-size:.85rem">حسابات تجريبية (اضغط للدخول):</b><div class="demo">${db.users.map(u=>`<span class="chip" tabindex="0" onclick="login('${u.user}','1234')">${ROLES[u.role]} – ${esc(u.name)}</span>`).join('')}</div></div>`;
+if(view=='reg')h+=`<div class="auth"><h2 style="margin-top:0">إنشاء حساب</h2><label>الاسم الكامل</label><input id="rn"><label>اسم المستخدم</label><input id="ru"><label>كلمة المرور</label><input id="rp" type="password"><label>البريد أو الهاتف</label><input id="rc"><label>الصفة</label><select id="rr"><option value="student">طالب</option><option value="faculty">عضو هيئة تدريس</option></select><button class="btn" onclick="register()">إنشاء الحساب</button><div class="note">حسابات الموظفين والإدارات يُنشئها مدير النظام.</div></div>`;
+if(view=='about')h+=aboutHtml();
+return h+`<footer class="sec" style="text-align:center;color:var(--m)">نسخة تجريبية لأغراض العرض الأكاديمي – قسم تكنولوجيا التعليم</footer>`}
+function aboutHtml(){return `<section class="sec"><h2>عن المشروع</h2><div class="card"><p><b>نظام إدارة الشكاوى والمقترحات وحل المشكلات الطلابية والإدارية</b><br>Student &amp; Administrative Complaints and Suggestions Management System</p><p>يعالج المشروع ضياع الشكاوى الورقية، وغياب معرفة الطالب بموقف شكواه، وصعوبة تتبع التزام الإدارات بالمدد الزمنية، وغياب رؤية واضحة لأكثر المشكلات تكرارًا.</p></div>
+<div class="two" style="margin-top:16px"><div class="card"><h3>المستويات الإدارية</h3><ul><li><b>التشغيلي:</b> الطلاب وأعضاء هيئة التدريس وموظفو الاستقبال والإدارات.</li><li><b>التكتيكي:</b> رؤساء الأقسام ومديرو الإدارات.</li><li><b>الاستراتيجي:</b> عميد الكلية والوكلاء.</li></ul></div><div class="card"><h3>الكيانات الأساسية (ERD)</h3><p>المستخدم ← الطلب (1:N) · الجهة/القسم ← المستخدم (1:N) · التصنيف ← الطلب (1:N) · الطلب ← الإجراء/الرد (1:N)</p></div></div>
+<div class="card" style="margin-top:16px"><h3>فريق العمل</h3><ol class="team">${TEAM.map(n=>`<li>${n}</li>`).join('')}</ol><p style="color:var(--m)">كلية التربية النوعية – جامعة عين شمس – قسم تكنولوجيا التعليم</p></div></section>`}
+function login(u,p){u=u||$('#lu').value.trim();p=p||$('#lp').value;const x=db.users.find(a=>a.user==u&&a.pass==p);if(!x)return toast('اسم المستخدم أو كلمة المرور غير صحيحة');me=x;view='dash';render();toast('مرحبًا '+x.name)}
+function register(){const n=$('#rn').value.trim(),u=$('#ru').value.trim(),p=$('#rp').value;if(!n||!u||p.length<4)return toast('أكمل الاسم واسم المستخدم وكلمة مرور (4 أحرف فأكثر)');if(db.users.some(a=>a.user==u))return toast('اسم المستخدم مستخدم بالفعل');db.users.push({id:Date.now(),name:n,user:u,pass:p,role:$('#rr').value,dept:0,contact:$('#rc').value.trim()});save();toast('تم إنشاء الحساب، سجّل الدخول الآن');nav('login')}
+function track(){const v=$('#tn').value.trim().toUpperCase(),r=db.reqs.find(x=>x.no==v);if(!r)return toast('لا يوجد طلب بهذا الرقم');modal(`<div class="mh"><h3>${r.no}</h3><button onclick="closeM()">✕</button></div><div class="meta">${badge(r.status)}<span>${esc(by(db.depts,r.dept).name)}</span><span>${fmt(r.date)}</span></div><h4>سجل الإجراءات</h4>${tl(r)}<div class="note">للاطلاع على التفاصيل الكاملة سجّل الدخول بحسابك.</div>`)}
+/* ---------- shell ---------- */
+function menu(){const m={student:[['dash','🏠','لوحتي'],['new','📝','طلب جديد'],['inbox','📂','طلباتي']]};m.faculty=m.student;
+m.staff=[['dash','🏠','لوحتي'],['inbox','📥','الطلبات الواردة']];m.head=[['dash','🏠','لوحتي'],['inbox','📥','الطلبات المحالة'],['reports','📊','التقارير']];
+m.dean=[['dash','🏠','المؤشرات العامة'],['inbox','📂','كل الطلبات'],['reports','📊','التقارير']];
+m.admin=[['dash','🏠','لوحتي'],['inbox','📂','كل الطلبات'],['reports','📊','التقارير'],['users','👥','المستخدمون'],['depts','🏢','الجهات والأقسام'],['cats','🏷️','التصنيفات']];
+return m[me.role].concat([['about','👨‍💻','فريق العمل']])}
+function alerts(){const v=vis();return isSub()?v.filter(r=>r.unseen).length:v.filter(late).length}
+function shell(){const t=(menu().find(x=>x[0]==view)||[0,0,'']),n=alerts();
+const body={dash,new:newForm,inbox,reports,users,depts,cats,about:aboutHtml}[view]();
+return `<div class="shell"><aside class="side" id="sd"><div class="brand">نظام الشكاوى والمقترحات<small>${ROLES[me.role]} – ${esc(me.name)}</small></div>${menu().map(x=>`<a class="${view==x[0]?'on':''}" onclick="nav('${x[0]}');$('#sd').classList.remove('open')">${x[1]} ${x[2]}</a>`).join('')}<a onclick="me=null;view='home';render()">🚪 تسجيل الخروج</a></aside>
+<main class="main"><div class="top"><div><button class="btn ghost sm burger" onclick="$('#sd').classList.toggle('open')">☰</button> <h2 style="display:inline">${t[2]}</h2></div><div class="bell" title="${isSub()?'ردود جديدة':'طلبات متأخرة'}" onclick="nav('inbox')">🔔${n?`<i>${n}</i>`:''}</div></div>${body}</main></div>`}
+/* ---------- tables ---------- */
+function stat(){const v=vis(),s=x=>v.filter(r=>r.status==x).length,sol=s('تم الحل');return {v,s,sol,late:v.filter(late).length,rate:v.length?Math.round(sol/v.length*100):0}}
+function table(rs){if(!rs.length)return '<div class="empty">لا توجد طلبات مطابقة.</div>';
+return `<div class="tw"><table><tr><th>رقم المتابعة</th><th>العنوان</th><th>النوع</th><th>التصنيف</th><th>الجهة</th><th>التاريخ</th><th>الحالة</th></tr>${rs.map(r=>`<tr class="k" tabindex="0" onclick="openReq(${r.id})" onkeydown="if(event.key=='Enter')openReq(${r.id})"><td>${r.no}</td><td>${esc(r.title)}${r.unseen&&isSub()?' 🔴':''}</td><td>${r.type}</td><td>${esc(by(db.cats,r.cat).name)}</td><td>${esc(by(db.depts,r.dept).name)}</td><td>${fmt(r.date)}</td><td>${badge(r.status)}${late(r)?' <span class="b late">متأخر</span>':''}</td></tr>`).join('')}</table></div>`}
+function bars(o){const m=Math.max(1,...Object.values(o));return Object.entries(o).map(([k,v])=>`<div class="bar"><span style="background:none;color:var(--t)">${esc(k)}</span><div><span style="width:${v/m*100}%"></span></div><b>${v}</b></div>`).join('')||'<div class="empty">لا بيانات</div>'}
+function count(v,f){const o={};v.forEach(r=>{const k=f(r);o[k]=(o[k]||0)+1});return o}
+function cards(S){return `<div class="grid"><div class="card stat"><b>${S.v.length}</b>إجمالي الطلبات</div><div class="card stat s"><b>${S.s('جديد')+S.s('قيد المراجعة')+S.s('محوّل')}</b>قيد المعالجة</div><div class="card stat o"><b>${S.rate}%</b>نسبة الحل (${S.sol})</div><div class="card stat w"><b>${S.late}</b>طلبات متأخرة</div></div>`}
+function dash(){const S=stat();let h=cards(S);
+if(isSub())h+=`<p><button class="btn" onclick="nav('new')">📝 تقديم شكوى أو مقترح</button></p>`;
+if(!isSub())h+=`<div class="two" style="margin:16px 0"><div class="card"><h3>الطلبات حسب التصنيف</h3>${bars(count(S.v,r=>by(db.cats,r.cat).name))}</div><div class="card"><h3>الطلبات حسب الحالة</h3>${bars(count(S.v,r=>r.status))}</div></div>`;
+if(me.role=='dean'){h+=`<div class="card" style="margin:16px 0"><h3>أحدث المقترحات</h3>${S.v.filter(r=>r.type=='مقترح').slice(0,4).map(r=>`<p>💡 <b>${esc(r.title)}</b> – ${badge(r.status)}</p>`).join('')||'لا مقترحات'}</div>`}
+return h+`<h3>أحدث الطلبات</h3>${table(S.v.slice(0,6))}`}
+function inbox(){let v=vis();const q=F.q.toLowerCase();v=v.filter(r=>(!q||(r.title+r.no+r.desc).toLowerCase().includes(q))&&(!F.st||(F.st=='late'?late(r):r.status==F.st))&&(!F.cat||r.cat==F.cat)&&(!F.type||r.type==F.type));
+return `<div class="fl noprint"><input placeholder="🔍 بحث بالعنوان أو رقم المتابعة" value="${esc(F.q)}" oninput="F.q=this.value;kp()"><select onchange="F.st=this.value;render()"><option value="">كل الحالات</option>${ST.map(s=>`<option ${F.st==s?'selected':''}>${s}</option>`).join('')}<option value="late" ${F.st=='late'?'selected':''}>المتأخرة</option></select><select onchange="F.cat=this.value;render()"><option value="">كل التصنيفات</option>${db.cats.map(c=>`<option value="${c.id}" ${F.cat==c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select><select onchange="F.type=this.value;render()"><option value="">شكاوى ومقترحات</option><option ${F.type=='شكوى'?'selected':''}>شكوى</option><option ${F.type=='مقترح'?'selected':''}>مقترح</option></select></div><div id="tb">${table(v)}</div>`}
+function kp(){const i=document.activeElement,p=i.selectionStart;render();const n=document.querySelector('.fl input');n.focus();n.setSelectionRange(p,p)}
+/* ---------- requests ---------- */
+function newForm(){return `<div class="card" style="max-width:720px"><label>نوع الطلب</label><select id="nt"><option>شكوى</option><option>مقترح</option></select><label>التصنيف</label><select id="nc">${db.cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><label>الجهة المختصة</label><select id="nd">${db.depts.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><label>عنوان الطلب</label><input id="ni" maxlength="100"><label>التفاصيل</label><textarea id="nx" rows="5"></textarea><label>إرفاق مستندات (اختياري)</label><input id="nf" type="file" multiple><button class="btn" onclick="submitReq()">إرسال الطلب</button></div>`}
+function submitReq(){const t=$('#ni').value.trim(),x=$('#nx').value.trim();if(t.length<4||x.length<10)return toast('اكتب عنوانًا وتفاصيل كافية (10 أحرف على الأقل)');
+const r={id:Date.now(),no:'REQ-2026-'+String(++db.seq).padStart(4,'0'),uid:me.id,type:$('#nt').value,cat:+$('#nc').value,dept:+$('#nd').value,title:t,desc:x,date:Date.now(),status:'جديد',files:[...$('#nf').files].map(f=>f.name),unseen:false,log:[]};
+r.log.push({t:Date.now(),by:'النظام',kind:'استلام',txt:'تم استلام الطلب وتسجيله.'});db.reqs.push(r);save();view='inbox';render();modal(`<div class="mh"><h3>تم إرسال الطلب ✔</h3><button onclick="closeM()">✕</button></div><p>رقم المتابعة الخاص بك:</p><h2 style="color:var(--p)">${r.no}</h2><p>احتفظ بالرقم لمتابعة حالة الطلب.</p><button class="btn" onclick="openReq(${r.id})">عرض الطلب</button>`)}
+const tl=r=>`<div class="tl">${r.log.map(l=>`<div><b>${l.kind}</b> – ${esc(l.txt)}<br><small>${esc(l.by)} · ${fmt(l.t)} · بعد ${Math.max(0,Math.round((l.t-r.date)/DAY))} يوم من التقديم</small></div>`).join('')}</div>`;
+function openReq(id){const r=db.reqs.find(x=>x.id==id),u=by(db.users,r.uid);if(isSub()&&r.unseen){r.unseen=false;save();render()}
+let h=`<div class="mh"><h3>${esc(r.title)}</h3><button onclick="closeM()">✕</button></div><div class="meta"><span>رقم المتابعة: <b>${r.no}</b></span><span>${r.type}</span><span>${esc(by(db.cats,r.cat).name)}</span><span>${esc(by(db.depts,r.dept).name)}</span><span>${fmt(r.date)}</span>${isSub()?'':`<span>مقدم الطلب: ${esc(u.name)} (${ROLES[u.role]||''})</span>`}${badge(r.status)}${late(r)?'<span class="b late">متأخر عن المهلة ('+by(db.cats,r.cat).days+' أيام)</span>':''}</div><p class="desc">${esc(r.desc)}</p>${r.files.length?`<p>📎 ${r.files.map(esc).join('، ')}</p>`:''}<h4>سجل الإجراءات والردود</h4>${tl(r)}`;
+if(isSub()&&r.uid==me.id)h+=`<h4>إضافة رد أو توضيح</h4><textarea id="ct" rows="3"></textarea><div class="row"><button class="btn" onclick="reply(${id})">إرسال</button>${r.status=='جديد'?`<button class="btn ghost" onclick="editReq(${id})">✏️ تعديل الطلب</button>`:''}</div>`;
+if(canAct()){const head=me.role!='staff';h+=`<h4>تسجيل إجراء</h4><div class="two"><div><label>تحديث الحالة</label><select id="cs">${ST.filter(s=>head||s!='تم الحل').map(s=>`<option ${r.status==s?'selected':''}>${s}</option>`).join('')}</select></div><div><label>تحويل إلى جهة</label><select id="cf"><option value="">بدون تحويل</option>${db.depts.filter(d=>d.id!=r.dept).map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></div></div><label>الرد / الإجراء</label><textarea id="ct" rows="3"></textarea>${head?'':'<div class="note">اعتماد الحل النهائي من اختصاص رئيس القسم أو مدير الإدارة.</div>'}<div class="row"><button class="btn" onclick="act(${id})">حفظ الإجراء</button>${head?`<button class="btn alt" onclick="act(${id},'clar')">طلب توضيح من مقدم الطلب</button><button class="btn ok" onclick="act(${id},'ok')">اعتماد الحل</button>`:''}</div>`}
+modal(h)}
+function log(r,k,t){r.log.push({t:Date.now(),by:me.name,kind:k,txt:t})}
+function reply(id){const r=db.reqs.find(x=>x.id==id),t=$('#ct').value.trim();if(!t)return toast('اكتب الرد أولًا');log(r,'رد المقدم',t);save();toast('تم إرسال الرد');openReq(id)}
+function act(id,m){const r=db.reqs.find(x=>x.id==id);let t=$('#ct').value.trim(),f=$('#cf').value;if(!t&&m!='ok')return toast('اكتب نص الرد أو الإجراء');
+if(m=='ok'){r.status='تم الحل';log(r,'اعتماد',t||'تم اعتماد الحل.')}else if(m=='clar'){log(r,'طلب توضيح',t)}else if(f){r.dept=+f;r.status='محوّل';log(r,'تحويل','تحويل إلى '+by(db.depts,f).name+': '+t)}else{r.status=$('#cs').value;log(r,'إجراء',t)}
+r.unseen=true;save();toast('تم حفظ الإجراء');render();openReq(id)}
+function editReq(id){const r=db.reqs.find(x=>x.id==id);modal(`<div class="mh"><h3>تعديل الطلب</h3><button onclick="closeM()">✕</button></div><label>العنوان</label><input id="ei" value="${esc(r.title)}"><label>التفاصيل</label><textarea id="ex" rows="5">${esc(r.desc)}</textarea><button class="btn" onclick="saveEdit(${id})">حفظ التعديل</button>`)}
+function saveEdit(id){const r=db.reqs.find(x=>x.id==id),t=$('#ei').value.trim(),x=$('#ex').value.trim();if(t.length<4||x.length<10)return toast('البيانات غير كافية');r.title=t;r.desc=x;log(r,'تعديل','قام مقدم الطلب بتعديل البيانات.');save();render();openReq(id)}
+/* ---------- reports ---------- */
+function reports(){const S=stat(),v=S.v,done=v.filter(r=>r.status=='تم الحل'),avg=done.length?(done.reduce((a,r)=>a+(r.log[r.log.length-1].t-r.date),0)/done.length/DAY).toFixed(1):'—',L=v.filter(late);
+return `<div class="row noprint" style="margin-bottom:12px"><button class="btn" onclick="print()">🖨️ طباعة</button><button class="btn alt" onclick="csv()">⬇️ تصدير CSV</button></div>${cards(S)}<p>متوسط مدة الحل: <b>${avg}</b> يوم</p><div class="two"><div class="card"><h3>المشكلات الأكثر تكرارًا (حسب التصنيف)</h3>${bars(count(v,r=>by(db.cats,r.cat).name))}</div><div class="card"><h3>حسب الجهة</h3>${bars(count(v,r=>by(db.depts,r.dept).name))}</div><div class="card"><h3>حسب الحالة</h3>${bars(count(v,r=>r.status))}</div><div class="card"><h3>شكاوى مقابل مقترحات</h3>${bars(count(v,r=>r.type))}</div></div><h3>الطلبات المتأخرة (${L.length})</h3>${table(L)}`}
+function csv(){const rows=[['رقم المتابعة','النوع','التصنيف','الجهة','العنوان','التاريخ','الحالة','متأخر']].concat(vis().map(r=>[r.no,r.type,by(db.cats,r.cat).name,by(db.depts,r.dept).name,r.title,fmt(r.date),r.status,late(r)?'نعم':'لا']));
+const b=new Blob(['\ufeff'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='report.csv';a.click()}
+/* ---------- admin ---------- */
+function users(){return `<div class="card"><h3>إضافة مستخدم</h3><div class="two"><div><label>الاسم</label><input id="an"><label>اسم المستخدم</label><input id="au"><label>كلمة المرور</label><input id="ap" value="1234"></div><div><label>الدور</label><select id="ar">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><label>الجهة</label><select id="ad"><option value="0">—</option>${db.depts.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select><button class="btn" onclick="addUser()">إضافة</button></div></div></div><br><div class="tw"><table><tr><th>الاسم</th><th>المستخدم</th><th>الدور</th><th>الجهة</th><th></th></tr>${db.users.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.user)}</td><td>${ROLES[u.role]}</td><td>${u.dept?esc(by(db.depts,u.dept).name):'—'}</td><td>${u.id==me.id?'':`<button class="btn bad sm" onclick="delUser(${u.id})">حذف</button>`}</td></tr>`).join('')}</table></div><p><button class="btn ghost" onclick="if(confirm('إعادة البيانات التجريبية الأصلية؟')){db=seed();save();me=null;view='home';render()}">↺ إعادة ضبط البيانات التجريبية</button></p>`}
+function addUser(){const n=$('#an').value.trim(),u=$('#au').value.trim();if(!n||!u)return toast('الاسم واسم المستخدم مطلوبان');if(db.users.some(x=>x.user==u))return toast('اسم المستخدم موجود');db.users.push({id:Date.now(),name:n,user:u,pass:$('#ap').value||'1234',role:$('#ar').value,dept:+$('#ad').value,contact:''});save();toast('تمت الإضافة');render()}
+function delUser(id){if(db.reqs.some(r=>r.uid==id))return toast('لا يمكن حذف مستخدم لديه طلبات');if(confirm('حذف المستخدم؟')){db.users=db.users.filter(u=>u.id!=id);save();render()}}
+function lst(title,arr,key,usedBy,extra){return `<div class="card"><h3>إضافة</h3><div class="row"><input id="${key}n" placeholder="الاسم" style="flex:2">${extra?`<input id="${key}x" type="number" min="1" placeholder="المهلة بالأيام" style="flex:1">`:''}<button class="btn" onclick="addItem('${key}')">إضافة</button></div></div><br><div class="tw"><table><tr><th>${title}</th>${extra?'<th>المهلة (يوم)</th>':''}<th></th></tr>${arr.map(x=>`<tr><td>${esc(x.name)}</td>${extra?`<td>${x.days}</td>`:''}<td><button class="btn bad sm" onclick="delItem('${key}',${x.id})">حذف</button></td></tr>`).join('')}</table></div>`}
+const depts=()=>lst('الجهة / القسم',db.depts,'d'),cats=()=>lst('التصنيف',db.cats,'c',0,1);
+function addItem(k){const n=$('#'+k+'n').value.trim();if(!n)return toast('أدخل الاسم');if(k=='d')db.depts.push({id:Date.now(),name:n,type:'إدارة'});else{const d=+$('#cx').value;if(!d)return toast('أدخل المهلة بالأيام');db.cats.push({id:Date.now(),name:n,days:d})}save();toast('تمت الإضافة');render()}
+function delItem(k,id){const used=k=='d'?db.reqs.some(r=>r.dept==id)||db.users.some(u=>u.dept==id):db.reqs.some(r=>r.cat==id);if(used)return toast('لا يمكن الحذف: العنصر مستخدم في بيانات قائمة');if(confirm('تأكيد الحذف؟')){db[k=='d'?'depts':'cats']=db[k=='d'?'depts':'cats'].filter(x=>x.id!=id);save();render()}}
+load();render();
+</script></body></html>
